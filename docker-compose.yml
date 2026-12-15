@@ -1,0 +1,32 @@
+services:
+  frontend:
+    image: nginx:alpine
+    container_name: Ticketing-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+
+  backend-node:
+    image: node:18
+    container_name: Ticketing-node
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend-node:/app
+    working_dir: /app
+    command: node index.js
+
+  backend-php:
+    image: php:8.2-apache
+    container_name: Ticketing-php
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend-php:/var/www/html
+
+  redis:
+    image: redis:alpine
+    container_name: Ticketing-redis
+    ports:
+      - "6379:6379"
