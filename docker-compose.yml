@@ -1,32 +1,25 @@
 services:
   frontend:
-    image: nginx:alpine
-    container_name: Ticketing-frontend
+    image: php:8.2-apache
+    container_name: ticketing-frontend
     ports:
       - "3000:80"
     volumes:
-      - ./frontend:/usr/share/nginx/html
+      - ./frontend:/var/www/html
 
-  backend-node:
-    image: node:18
-    container_name: Ticketing-node
+  mongo:
+    image: mongo:latest
+    container_name: ticketing-mongo
     ports:
-      - "5000:5000"
+      - "27017:27017"
     volumes:
-      - ./backend-node:/app
-    working_dir: /app
-    command: node index.js
-
-  backend-php:
-    image: php:8.2-apache
-    container_name: Ticketing-php
-    ports:
-      - "8000:80"
-    volumes:
-      - ./backend-php:/var/www/html
+      - mongo-data:/data/db
 
   redis:
     image: redis:alpine
-    container_name: Ticketing-redis
+    container_name: ticketing-redis
     ports:
       - "6379:6379"
+
+volumes:
+  mongo-data:
