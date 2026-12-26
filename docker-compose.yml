@@ -7,19 +7,16 @@ services:
     volumes:
       - ./frontend:/var/www/html
 
-  mongo:
-    image: mongo:latest
-    container_name: ticketing-mongo
+  backend-php:
+    image: php:8.2-apache
+    container_name: ticketing-php
     ports:
-      - "27017:27017"
+      - "8000:80"
     volumes:
-      - mongo-data:/data/db
+      - ./backend-php:/var/www/html
 
   redis:
     image: redis:alpine
     container_name: ticketing-redis
     ports:
       - "6379:6379"
-
-volumes:
-  mongo-data:
