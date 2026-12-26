@@ -1,9 +1,21 @@
-<?php session_start();
+<?php
+session_start();
 $mongo = new MongoDB\Driver\Manager("mongodb://mongo:27017");
+
 if(isset($_POST['login'])){
-  if($_POST['user']=='admin' && $_POST['pass']=='pardhu123'){ $_SESSION['admin']=1; }
-  else{ echo "<script>alert('Wrong Password bro!')</script>"; }
+    if($_POST['user']=='admin' && $_POST['pass']=='pardhu123'){ 
+        $_SESSION['role']='admin'; 
+    } else { 
+        echo "<script>alert('Wrong Password bro!')</script>"; 
+    }
 }
+
+// Only Admin can access - Loop Hole Close!
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header("Location: login.php");
+    exit();
+}
+?>
 if(isset($_GET['done'])){
   $bulk=new MongoDB\Driver\BulkWrite;
   $bulk->update(['_id'=>new MongoDB\BSON\ObjectId($_GET['done'])], ['$set'=>['status'=>'Done']]);
